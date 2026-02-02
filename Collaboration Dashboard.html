@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milap Jadeja × Paarth Patangay | Project Collaboration Platform</title>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/helvetica-neue-9');
+        
+        :root {
+            --nordic-ice: #e8f1f5;
+            --nordic-sky: #b8d4e0;
+            --nordic-forest: #2d5f5d;
+            --nordic-stone: #4a5859;
+            --nordic-snow: #f8fbfc;
+            --nordic-pine: #1a3a3a;
+            --nordic-mist: rgba(184, 212, 224, 0.4);
+            --nordic-aurora: #7ba8ab;
+            --text-primary: #1a3a3a;
+            --text-secondary: #4a5859;
+            --text-light: rgba(26, 58, 58, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 200;
+            background: var(--nordic-snow);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.8;
+            letter-spacing: 0.3px;
+        }
+
+        /* Nordic Nature Background */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, var(--nordic-mist) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(123, 168, 171, 0.2) 0%, transparent 50%),
+                linear-gradient(180deg, var(--nordic-ice) 0%, var(--nordic-snow) 40%, var(--nordic-sky) 100%);
+        }
+
+        /* Floating Nordic Elements */
+        .bg-grid::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle, var(--nordic-stone) 1px, transparent 1px),
+                radial-gradient(circle, var(--nordic-aurora) 1px, transparent 1px);
+            background-size: 50px 50px, 80px 80px;
+            background-position: 0 0, 40px 40px;
+            opacity: 0.03;
+            animation: snowDrift 60s linear infinite;
+        }
+
+        /* Pine Tree Silhouettes */
+        .bg-grid::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(to top, var(--nordic-forest) 0%, transparent 100%);
+            opacity: 0.08;
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300'%3E%3Cpolygon points='50,300 50,100 75,150 75,50 100,100 100,300' opacity='0.7'/%3E%3Cpolygon points='200,300 200,120 220,160 220,80 240,120 240,300' opacity='0.5'/%3E%3Cpolygon points='400,300 400,140 430,180 430,100 460,140 460,300' opacity='0.6'/%3E%3Cpolygon points='600,300 600,110 625,155 625,60 650,110 650,300' opacity='0.8'/%3E%3Cpolygon points='800,300 800,130 830,170 830,90 860,130 860,300' opacity='0.4'/%3E%3Cpolygon points='1000,300 1000,100 1030,150 1030,70 1060,110 1060,300' opacity='0.7'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300'%3E%3Cpolygon points='50,300 50,100 75,150 75,50 100,100 100,300' opacity='0.7'/%3E%3Cpolygon points='200,300 200,120 220,160 220,80 240,120 240,300' opacity='0.5'/%3E%3Cpolygon points='400,300 400,140 430,180 430,100 460,140 460,300' opacity='0.6'/%3E%3Cpolygon points='600,300 600,110 625,155 625,60 650,110 650,300' opacity='0.8'/%3E%3Cpolygon points='800,300 800,130 830,170 830,90 860,130 860,300' opacity='0.4'/%3E%3Cpolygon points='1000,300 1000,100 1030,150 1030,70 1060,110 1060,300' opacity='0.7'/%3E%3C/svg%3E");
+            mask-size: cover;
+            mask-repeat: repeat-x;
+        }
+
+        @keyframes snowDrift {
+            0% { transform: translateY(0) translateX(0); opacity: 0.03; }
+            50% { opacity: 0.05; }
+            100% { transform: translateY(20px) translateX(10px); opacity: 0.03; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .collaboration-badge {
+            display: inline-block;
+            background: var(--nordic-ice);
+            color: var(--nordic-pine);
+            padding: 10px 32px;
+            border-radius: 2px;
+            font-size: 0.7rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            border: 1px solid var(--nordic-aurora);
+            animation: floatBadge 4s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        h1 {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 5rem;
+            font-weight: 100;
+            margin-bottom: 20px;
+            color: var(--nordic-pine);
+            line-height: 1.1;
+            letter-spacing: -2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background: var(--nordic-aurora);
+        }
+
+        .collaborators {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 200;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .collaborators span {
+            color: var(--nordic-forest);
+            font-weight: 300;
+            position: relative;
+        }
+
+        .collaborators span::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--nordic-aurora);
+            transform: scaleX(0);
+            transition: transform 0.6s ease;
+        }
+
+        .collaborators:hover span::before {
+            transform: scaleX(1);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+            animation: fadeIn 1s ease-out 0.4s both;
+            border-bottom: 1px solid rgba(123, 168, 171, 0.2);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-light);
+            padding: 16px 32px;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 200;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 100%;
+            height: 100%;
+            background: var(--nordic-mist);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .tab-btn:hover::before {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .tab-btn:hover {
+            color: var(--nordic-forest);
+        }
+
+        .tab-btn.active {
+            background: transparent;
+            color: var(--nordic-pine);
+            border-bottom-color: var(--nordic-forest);
+            font-weight: 300;
+        }
+
+        .tab-btn.active::before {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(123, 168, 171, 0.2);
+            padding: 50px 40px;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--nordic-forest);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--nordic-mist), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+        }
+
+        .project-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .project-card:hover::after {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateX(8px);
+            border-color: var(--nordic-aurora);
+            box-shadow: -20px 20px 60px rgba(45, 95, 93, 0.08);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .project-number {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 4.5rem;
+            font-weight: 100;
+            color: var(--nordic-aurora);
+            opacity: 0.4;
+            line-height: 1;
+            letter-spacing: -3px;
+        }
+
+        .project-status {
+            background: transparent;
+            color: var(--nordic-forest);
+            padding: 8px 20px;
+            border: 1px solid var(--nordic-forest);
+            font-size: 0.7rem;
+            font-weight: 200;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .project-title {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 1.6rem;
+            font-weight: 200;
+            margin-bottom: 16px;
+            color: var(--nordic-pine);
+            letter-spacing: 0.5px;
+        }
+
+        .project-objective {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 200;
+            margin-bottom: 30px;
+            line-height: 1.9;
+        }
+
+        .project-actions {
+            background: rgba(184, 212, 224, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            margin-top: 24px;
+            border-left: 1px solid var(--nordic-forest);
+        }
+
+        .project-actions h4 {
+            color: var(--nordic-forest);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+            margin-bottom: 12px;
+        }
+
+        .project-actions p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 200;
+            line-height: 1.8;
+        }
+
+        .expand-btn {
+            background: transparent;
+            color: var(--nordic-pine);
+            border: 1px solid var(--nordic-pine);
+            padding: 12px 32px;
+            cursor: pointer;
+            font-weight: 200;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .expand-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--nordic-pine);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .expand-btn:hover::before {
+            transform: scaleX(1);
+        }
+
+        .expand-btn:hover {
+            color: var(--nordic-snow);
+        }
+
+        /* Mindmap Styles */
+        .mindmap-container {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(30px);
+            padding: 80px 60px;
+            margin-top: 60px;
+            border: 1px solid rgba(123, 168, 171, 0.3);
+            position: relative;
+            overflow: visible;
+        }
+
+        .mindmap-title {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 2.2rem;
+            font-weight: 100;
+            margin-bottom: 60px;
+            text-align: center;
+            color: var(--nordic-pine);
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .mindmap-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 1px;
+            background: var(--nordic-aurora);
+        }
+
+        .mindmap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 600px;
+            position: relative;
+        }
+
+        .central-node {
+            background: var(--nordic-pine);
+            color: var(--nordic-snow);
+            padding: 40px 60px;
+            font-weight: 200;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            text-transform: uppercase;
+            border: 1px solid var(--nordic-forest);
+            animation: centralFloat 6s ease-in-out infinite;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .central-node::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, var(--nordic-aurora), var(--nordic-forest), var(--nordic-sky));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .central-node:hover::before {
+            opacity: 0.3;
+        }
+
+        .central-node:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes centralFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .branch-nodes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .branch-node {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--nordic-aurora);
+            padding: 20px 28px;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            max-width: 220px;
+            font-weight: 200;
+            letter-spacing: 0.5px;
+            line-height: 1.7;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            animation: fadeIn 0.8s ease-out both;
+        }
+
+        .branch-node strong {
+            display: block;
+            font-weight: 300;
+            color: var(--nordic-pine);
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .branch-node:hover {
+            transform: scale(1.15) translateZ(20px);
+            border-color: var(--nordic-forest);
+            box-shadow: 0 20px 60px rgba(45, 95, 93, 0.15);
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .branch-node::before {
+            content: '';
+            position: absolute;
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, var(--nordic-aurora), transparent);
+            opacity: 0.3;
+        }
+
+        /* SVG Connection Lines */
+        .mindmap svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .mindmap line {
+            stroke: var(--nordic-aurora);
+            stroke-width: 1;
+            opacity: 0.2;
+            transition: all 0.6s ease;
+        }
+
+        .branch-node:hover ~ svg line,
+        .branch-node:hover + svg line {
+            opacity: 0.6;
+            stroke-width: 2;
+        }
+
+        /* Position branch nodes in organic circular pattern */
+        .branch-node:nth-child(1) { 
+            top: 8%; 
+            left: 12%; 
+            animation-delay: 0.1s;
+        }
+        
+        .branch-node:nth-child(1)::before {
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            height: 120px;
+        }
+        
+        .branch-node:nth-child(2) { 
+            top: 12%; 
+            right: 12%; 
+            animation-delay: 0.2s;
+        }
+        
+        .branch-node:nth-child(2)::before {
+            top: 100%;
+            right: 30%;
+            transform: rotate(-45deg);
+            height: 100px;
+        }
+        
+        .branch-node:nth-child(3) { 
+            top: 45%; 
+            left: 2%; 
+            animation-delay: 0.3s;
+        }
+        
+        .branch-node:nth-child(3)::before {
+            top: 50%;
+            left: 100%;
+            width: 100px;
+            height: 1px;
+        }
+        
+        .branch-node:nth-child(4) { 
+            top: 45%; 
+            right: 2%; 
+            animation-delay: 0.4s;
+        }
+        
+        .branch-node:nth-child(4)::before {
+            top: 50%;
+            right: 100%;
+            width: 100px;
+            height: 1px;
+        }
+        
+        .branch-node:nth-child(5) { 
+            bottom: 12%; 
+            left: 12%; 
+            animation-delay: 0.5s;
+        }
+        
+        .branch-node:nth-child(5)::before {
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) rotate(-45deg);
+            height: 120px;
+        }
+        
+        .branch-node:nth-child(6) { 
+            bottom: 8%; 
+            right: 12%; 
+            animation-delay: 0.6s;
+        }
+        
+        .branch-node:nth-child(6)::before {
+            bottom: 100%;
+            right: 30%;
+            transform: rotate(45deg);
+            height: 100px;
+        }
+
+        /* Overview Section */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(123, 168, 171, 0.2);
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--nordic-forest);
+            transform: scaleX(0);
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            border-color: var(--nordic-aurora);
+            transform: translateY(-8px);
+        }
+
+        .stat-number {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 5rem;
+            font-weight: 100;
+            color: var(--nordic-pine);
+            margin-bottom: 16px;
+            letter-spacing: -3px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 200;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Modal for expanded view */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(232, 241, 245, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--nordic-aurora);
+            padding: 80px 60px;
+            max-width: 1000px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 40px 100px rgba(45, 95, 93, 0.1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: transparent;
+            border: 1px solid var(--nordic-stone);
+            color: var(--nordic-pine);
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 100;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .close-modal:hover {
+            border-color: var(--nordic-forest);
+            transform: rotate(90deg);
+            background: var(--nordic-pine);
+            color: var(--nordic-snow);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .branch-node { font-size: 0.75rem; padding: 16px 20px; max-width: 160px; }
+            .central-node { padding: 30px 40px; font-size: 1.2rem; }
+            .modal-content { padding: 50px 30px; }
+            .stat-number { font-size: 3.5rem; }
+        }
+
+        /* Interactive Cursor Follow Effect */
+        .project-card {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    
+    <div class="container">
+        <header>
+            <div class="collaboration-badge">Strategic Partnership</div>
+            <h1>Project Platform</h1>
+            <p class="collaborators">
+                <span>Milap Jadeja</span> × <span>Paarth Patangay</span>
+            </p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+            <button class="tab-btn" onclick="showTab('projects')">All Projects</button>
+            <button class="tab-btn" onclick="showTab('mindmap-strategic')">Strategic Mindmap</button>
+            <button class="tab-btn" onclick="showTab('mindmap-media')">Media & Entertainment</button>
+            <button class="tab-btn" onclick="showTab('mindmap-tech')">Tech & Distribution</button>
+        </nav>
+
+        <!-- Overview Section -->
+        <section id="overview" class="content-section active">
+            <div class="overview-grid">
+                <div class="stat-card">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">Active Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Verticals</div>
+                </div>
+            </div>
+
+            <div class="projects-grid" style="margin-top: 40px;">
+                <div class="project-card" onclick="showModal(1)">
+                    <div class="project-header">
+                        <div class="project-number">01</div>
+                        <div class="project-status">Active</div>
+                    </div>
+                    <h3 class="project-title">Jörgen Stallion × Courage Ventures</h3>
+                    <p class="project-objective">
+                        Distribution partnership for GTM, regulatory, and AI-first technical support through data lakehouse infrastructure.
+                    </p>
+                    <button class="expand-btn">View Details →</button>
+                </div>
+
+                <div class="project-card" onclick="showModal(2)">
+                    <div class="project-header">
+                        <div class="project-number">02</div>
+                        <div class="project-status">Planning</div>
+                    </div>
+                    <h3 class="project-title">Rally Pitch India</h3>
+                    <p class="project-objective">
+                        Build IP in India with franchise model. Equity-based collaboration between Jörgen Stallion (Holdco) and Arth Productions (Executive Producer).
+                    </p>
+                    <button class="expand-btn">View Details →</button>
+                </div>
+
+                <div class="project-card" onclick="showModal(3)">
+                    <div class="project-header">
+                        <div class="project-number">03</div>
+                        <div class="project-status">Incoming</div>
+                    </div>
+                    <h3 class="project-title">Frontline Documentary</h3>
+                    <p class="project-objective">
+                        Production partnership for Cannes-winning filmmaker's documentary in India. 8 episodes, 1 hour each. March visit scheduled.
+                    </p>
+                    <button class="expand-btn">View Details →</button>
+                </div>
+
+                <div class="project-card" onclick="showModal(9)">
+                    <div class="project-header">
+                        <div class="project-number">09</div>
+                        <div class="project-status">Financing</div>
+                    </div>
+                    <h3 class="project-title">Vergel Studios | Mexico</h3>
+                    <p class="project-objective">
+                        $12M CAPEX financing for sustainable infrastructure. 220,000 m² facility in Durango with $73M valuation. Eaglevision secures 51% revenues.
+                    </p>
+                    <button class="expand-btn">View Details →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Projects Section -->
+        <section id="projects" class="content-section">
+            <div class="projects-grid">
+                <div class="project-card" onclick="showModal(1)">
+                    <div class="project-header">
+                        <div class="project-number">01</div>
+                        <div class="project-status">Active</div>
+                    </div>
+                    <h3 class="project-title">Jörgen Stallion × Courage Ventures</h3>
+                    <p class="project-objective">
+                        Sign distribution partnership providing go-to-market, regulatory and hybrid technical/ops support with AI-first systems and data lakehouse.
+                    </p>
+                    <div class="project-actions">
+                        <h4>Action Items</h4>
+                        <p>Paarth shares 5 technical decks, schedules call with Sridhar (CTO) and Samson (engineer). Position for GTM capital allocation from Courage Ventures portfolio.</p>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="showModal(2)">
+                    <div class="project-header">
+                        <div class="project-number">02</div>
+                        <div class="project-status">Planning</div>
+                    </div>
+                    <h3 class="project-title">Rally Pitch India</h3>
+                    <p class="project-objective">
+                        Operator-led theme build in India. Franchise fee covered by Jörgen. Subsidiary equity structure with Arth Productions as Executive Producer.
+                    </p>
+                    <div class="project-actions">
+                        <h4>Revenue Model</h4>
+                        <p>Startups pay upfront fees. Investors commit 50% capital upfront. Revenue split: equity portion + startup fees. Track facilitation, government liaison, logistics management.</p>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="showModal(3)">
+                    <div class="project-header">
+                        <div class="project-number">03</div>
+                        <div class="project-status">Incoming</div>
+                    </div>
+                    <h3 class="project-title">Frontline Documentary</h3>
+                    <p class="project-objective">
+                        Production partnership for acclaimed filmmaker's India documentary. 8 episodes × 1 hour. Filmmaker visit March. All financing secured by filmmaker.
+                    </p>
+                    <div class="project-actions">
+                        <h4>Note</h4>
+                        <p>Milap: Please mention filmmaker name. Arth Productions pitch as production partner.</p>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="showModal(4)">
+                    <div class="project-header">
+                        <div class="project-number">04</div>
+                        <div class="project-status">Concept</div>
+                    </div>
+                    <h3 class="project-title">Song of My Life</h3>
+                    <p class="project-objective">
+                        Honor participants share emotions, singers compete to capture exact emotion. Chief guest format with emotional storytelling.
+                    </p>
+                </div>
+
+                <div class="project-card" onclick="showModal(5)">
+                    <div class="project-header">
+                        <div class="project-number">05</div>
+                        <div class="project-status">Strategy</div>
+                    </div>
+                    <h3 class="project-title">Formula One Simulator</h3>
+                    <p class="project-objective">
+                        Strategy + Distribution partnership. Digital twins integration for simulation technology.
+                    </p>
+                </div>
+
+                <div class="project-card" onclick="showModal(6)">
+                    <div class="project-header">
+                        <div class="project-number">06</div>
+                        <div class="project-status">GTM</div>
+                    </div>
+                    <h3 class="project-title">Health Games (ADHD)</h3>
+                    <p class="project-objective">
+                        GTM + Strategy by Jörgen Stallion. Market making tasks. Healthcare gaming vertical targeting ADHD management.
+                    </p>
+                </div>
+
+                <div class="project-card" onclick="showModal(7)">
+                    <div class="project-header">
+                        <div class="project-number">07</div>
+                        <div class="project-status">Planning</div>
+                    </div>
+                    <h3 class="project-title">Kal Ke Crorepati - Telangana</h3>
+                    <p class="project-objective">
+                        Telangana strategy, financing, distribution by Jörgen. Startups pay fee, accelerator program, national television exposure.
+                    </p>
+                    <div class="project-actions">
+                        <h4>Investment Structure</h4>
+                        <p>Investors commit ₹1.5cr each, total ₹3cr pool. Assured on-show investment for participating startups.</p>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="showModal(8)">
+                    <div class="project-header">
+                        <div class="project-number">08</div>
+                        <div class="project-status">Partnership</div>
+                    </div>
+                    <h3 class="project-title">Lithium Samples - Katch</h3>
+                    <p class="project-objective">
+                        Israel partner provides no-cost testing. Infrastructure investment with Jörgen as India execution partner.
+                    </p>
+                </div>
+
+                <div class="project-card" onclick="showModal(9)">
+                    <div class="project-header">
+                        <div class="project-number">09</div>
+                        <div class="project-status">Financing</div>
+                    </div>
+                    <h3 class="project-title">Vergel Studios (CISEF) | Durango, Mexico</h3>
+                    <p class="project-objective">
+                        Cross-border SPV: CISEF (Mexico) + Eaglevision Media (Delaware). 220,000 m² facility, $73M valuation. Seeking $12M CAPEX (25% of project).
+                    </p>
+                    <div class="project-actions">
+                        <h4>Project Details</h4>
+                        <p>NAD Bank financing for sustainable infrastructure. CISEF stable revenues: $550K annually. Eaglevision: 51% revenue from secured film slate (Dennis Villeneuve LOIs).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategic Mindmap -->
+        <section id="mindmap-strategic" class="content-section">
+            <div class="mindmap-container">
+                <h2 class="mindmap-title">Strategic Partnerships Ecosystem</h2>
+                <div class="mindmap">
+                    <div class="central-node">Milap + Paarth<br/>Collaboration</div>
+                    <div class="branch-nodes">
+                        <div class="branch-node">
+                            <strong>Jörgen Stallion</strong><br/>
+                            Distribution, GTM, Tech Support
+                        </div>
+                        <div class="branch-node">
+                            <strong>Courage Ventures</strong><br/>
+                            Finland | Portfolio Access
+                        </div>
+                        <div class="branch-node">
+                            <strong>Arth Productions</strong><br/>
+                            Executive Producer Role
+                        </div>
+                        <div class="branch-node">
+                            <strong>Eaglevision Media</strong><br/>
+                            Delaware | 51% Revenue Share
+                        </div>
+                        <div class="branch-node">
+                            <strong>CISEF/Vergel Studios</strong><br/>
+                            Mexico | $73M Asset Base
+                        </div>
+                        <div class="branch-node">
+                            <strong>Israel Tech Partner</strong><br/>
+                            Lithium Testing Infrastructure
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Media & Entertainment Mindmap -->
+        <section id="mindmap-media" class="content-section">
+            <div class="mindmap-container">
+                <h2 class="mindmap-title">Media & Entertainment Vertical</h2>
+                <div class="mindmap">
+                    <div class="central-node">Content<br/>Production</div>
+                    <div class="branch-nodes">
+                        <div class="branch-node">
+                            <strong>Rally Pitch</strong><br/>
+                            India IP | Franchise Model
+                        </div>
+                        <div class="branch-node">
+                            <strong>Frontline</strong><br/>
+                            Documentary | 8 Episodes
+                        </div>
+                        <div class="branch-node">
+                            <strong>Song of My Life</strong><br/>
+                            Emotional Storytelling Format
+                        </div>
+                        <div class="branch-node">
+                            <strong>Kal Ke Crorepati</strong><br/>
+                            Startup Reality TV | Telangana
+                        </div>
+                        <div class="branch-node">
+                            <strong>Vergel Studios</strong><br/>
+                            Production Facility | Mexico
+                        </div>
+                        <div class="branch-node">
+                            <strong>Film Slate</strong><br/>
+                            Dennis Villeneuve LOIs
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech & Distribution Mindmap -->
+        <section id="mindmap-tech" class="content-section">
+            <div class="mindmap-container">
+                <h2 class="mindmap-title">Technology & Distribution Strategy</h2>
+                <div class="mindmap">
+                    <div class="central-node">Tech<br/>Innovation</div>
+                    <div class="branch-nodes">
+                        <div class="branch-node">
+                            <strong>Data Lakehouse</strong><br/>
+                            AI-First Systems | Analytics
+                        </div>
+                        <div class="branch-node">
+                            <strong>F1 Simulator</strong><br/>
+                            Digital Twins Technology
+                        </div>
+                        <div class="branch-node">
+                            <strong>Health Games</strong><br/>
+                            ADHD Management Platform
+                        </div>
+                        <div class="branch-node">
+                            <strong>Lithium Testing</strong><br/>
+                            Israel Lab Partnership
+                        </div>
+                        <div class="branch-node">
+                            <strong>Distribution Network</strong><br/>
+                            Courage Ventures Portfolio
+                        </div>
+                        <div class="branch-node">
+                            <strong>Market Making</strong><br/>
+                            GTM Strategy | Positioning
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Interactive mouse tracking for project cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            projectCards.forEach(card => {
+                card.addEventListener('mousemove', function(e) {
+                    const rect = card.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    
+                    card.style.setProperty('--mouse-x', x + '%');
+                    card.style.setProperty('--mouse-y', y + '%');
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    card.style.setProperty('--mouse-x', '50%');
+                    card.style.setProperty('--mouse-y', '50%');
+                });
+            });
+
+            // Add parallax effect to branch nodes
+            const branchNodes = document.querySelectorAll('.branch-node');
+            
+            document.addEventListener('mousemove', function(e) {
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+                
+                branchNodes.forEach((node, index) => {
+                    const speed = (index + 1) * 0.5;
+                    const x = (mouseX - 0.5) * speed * 10;
+                    const y = (mouseY - 0.5) * speed * 10;
+                    
+                    node.style.transform = `translate(${x}px, ${y}px)`;
+                });
+            });
+
+            // Smooth scroll reveal animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards and stats
+            document.querySelectorAll('.project-card, .stat-card, .mindmap-container').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+        });
+
+        const projectDetails = {
+            1: {
+                title: "Jörgen Stallion × Courage Ventures Partnership",
+                details: `
+                    <h3 style="color: var(--nordic-forest); margin-bottom: 24px; font-weight: 300; letter-spacing: 1px; font-size: 1.3rem;">Distribution Partnership Strategy</h3>
+                    <p style="margin-bottom: 24px; font-weight: 200; line-height: 2;"><strong style="font-weight: 300;">Objective:</strong> Establish distribution partnership with Courage Ventures (Finland) providing comprehensive GTM, regulatory, and technical support infrastructure.</p>
+                    
+                    <h4 style="color: var(--nordic-stone); margin-top: 40px; margin-bottom: 16px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem;">Key Components</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2.2; font-weight: 200; list-style: none; padding-left: 0;">
+                        <li style="padding-left: 20px; position: relative; margin-bottom: 12px;">
+                            <span style="position: absolute; left: 0; color: var(--nordic-aurora);">—</span>
+                            AI-first systems implementation for efficiency gains
+                        </li>
+                        <li style="padding-left: 20px; position: relative; margin-bottom: 12px;">
+                            <span style="position: absolute; left: 0; color: var(--nordic-aurora);">—</span>
+                            Data lakehouse infrastructure for forecasting and analytics
+                        </li>
+                        <li style="padding-left: 20px; position: relative; margin-bottom: 12px;">
+                            <span style="position: absolute; left: 0; color: var(--nordic-aurora);">—</span>
+                            Hybrid technical and operations support team
+                        </li>
+                        <li style="padding-left: 20px; position: relative; margin-bottom: 12px;">
+                            <span style="position: absolute; left: 0; color: var(--nordic-aurora);">—</span>
+                            Distribution through Courage Ventures portfolio companies
+                        </li>
+                    </ul>
+                    
+                    <h4 style="color: var(--nordic-stone); margin-top: 40px; margin-bottom: 16px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem;">Action Items</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2.2; font-weight: 200; list-style: none; padding-left: 0;">
+                        <li style="padding-left: 20px; position: relative; margin-bottom: 12px;">
+                            <span style="position: absolute; left: 0; color: var(--nordic-aurora);">—</span>
+                            Paarth to share 5 technical decks on Jörgen Stallion capabilities
+                        </li>
+                        <li style="padding-left: 20px; position: relative; margin-bottom: 12px;">
+                            <span style="position: absolute; left: 0; color: var(--nordic-aurora);">—</span>
+                            Schedule call with Sridhar (CTO) and Samson (Technical Engineer)
+                        </li>
+                        <li style="padding-left: 20px; position: relative; margin-bottom: 12px;">
+                            <span style="position: absolute; left: 0; color: var(--nordic-aurora);">—</span>
+                            Position for GTM capital allocation (% of Courage Ventures portfolio infusions)
+                        </li>
+                    </ul>
+                    
+                    <h4 style="color: var(--nordic-stone); margin-top: 40px; margin-bottom: 16px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem;">Strategic Positioning</h4>
+                    <p style="color: var(--text-secondary); font-weight: 200; line-height: 2;">Courage Ventures allocates percentage of capital infused for GTM activities. Jörgen Stallion positioning to capture this allocation across portfolio.</p>
+                `
+            },
+            2: {
+                title: "Rally Pitch India - IP Development",
+                details: `
+                    <h3 style="color: var(--accent-primary); margin-bottom: 20px;">Franchise & Equity Structure</h3>
+                    <p style="margin-bottom: 20px;"><strong>Model:</strong> Operator-led IP development with franchise and equity-based collaboration structure.</p>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Partnership Structure:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li><strong>Jörgen Stallion:</strong> Holdco, covers franchise fee</li>
+                        <li><strong>Arth Productions:</strong> Executive Producer</li>
+                        <li><strong>Equity:</strong> Subsidiary and co-holding structure</li>
+                    </ul>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Revenue Model:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>Startups commit upfront fees to appear on show</li>
+                        <li>Investors commit 50% of capital upfront</li>
+                        <li>Revenue split: portion of investor equity + startup fees</li>
+                    </ul>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Operational Requirements:</h4>
+                    <p style="color: var(--text-secondary);">Jörgen and Arth responsible for: track facilitation, local government coordination, vehicle arrangements, hospitality management, driver coordination, and production logistics.</p>
+                `
+            },
+            3: {
+                title: "Frontline Documentary Production",
+                details: `
+                    <h3 style="color: var(--accent-primary); margin-bottom: 20px;">Cannes-Winning Filmmaker Partnership</h3>
+                    <p style="margin-bottom: 20px;"><strong>Format:</strong> 8 episodes × 1 hour documentary series filmed in India</p>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Partnership Details:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>Arth Productions: Production partner (execution & filming)</li>
+                        <li>Filmmaker: Secures all financing</li>
+                        <li>Potential Hyderabad visit: March 2026</li>
+                    </ul>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Scope:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>Pure production partnership model</li>
+                        <li>No financing responsibility from Arth</li>
+                        <li>Focus on execution and local production capabilities</li>
+                    </ul>
+                    
+                    <div style="background: rgba(255, 107, 157, 0.1); padding: 20px; border-radius: 12px; margin-top: 30px; border-left: 3px solid var(--accent-secondary);">
+                        <p style="color: var(--accent-secondary); font-weight: 600; margin-bottom: 10px;">⚠️ Action Required:</p>
+                        <p style="color: var(--text-secondary);">Milap: Please mention the filmmaker's name for documentation purposes.</p>
+                    </div>
+                `
+            },
+            4: {
+                title: "Song of My Life",
+                details: `
+                    <h3 style="color: var(--accent-primary); margin-bottom: 20px;">Emotional Storytelling Format</h3>
+                    <p style="margin-bottom: 20px;"><strong>Concept:</strong> Honor participants share personal emotional stories, singers compete to capture the exact emotion through song.</p>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Format Structure:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>Chief guest style participants of honor</li>
+                        <li>Personal emotional narratives shared</li>
+                        <li>Singers interpret and perform emotions</li>
+                        <li>Winner captures the exact emotional essence</li>
+                    </ul>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Status:</h4>
+                    <p style="color: var(--text-secondary);">Concept development phase. Format refinement in progress.</p>
+                `
+            },
+            5: {
+                title: "Formula One Simulator - Digital Twins",
+                details: `
+                    <h3 style="color: var(--accent-primary); margin-bottom: 20px;">Racing Simulation Technology</h3>
+                    <p style="margin-bottom: 20px;"><strong>Focus:</strong> Strategy + Distribution partnership leveraging digital twin technology.</p>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Key Elements:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>F1 simulator technology integration</li>
+                        <li>Digital twins for performance optimization</li>
+                        <li>Strategic partnership model</li>
+                        <li>Distribution network development</li>
+                    </ul>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Applications:</h4>
+                    <p style="color: var(--text-secondary);">Racing simulation, training environments, entertainment venues, and performance analytics.</p>
+                `
+            },
+            6: {
+                title: "Health Games (ADHD) - GTM Strategy",
+                details: `
+                    <h3 style="color: var(--accent-primary); margin-bottom: 20px;">Healthcare Gaming Platform</h3>
+                    <p style="margin-bottom: 20px;"><strong>Vertical:</strong> ADHD management through gamified healthcare solutions.</p>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Jörgen Stallion Role:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>GTM strategy development</li>
+                        <li>Market making tasks</li>
+                        <li>Go-to-market positioning</li>
+                        <li>Distribution channel development</li>
+                    </ul>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Target Market:</h4>
+                    <p style="color: var(--text-secondary);">ADHD management solutions combining therapeutic approaches with engaging gaming mechanics for improved treatment adherence and outcomes.</p>
+                `
+            },
+            7: {
+                title: "Kal Ke Crorepati - Telangana Edition",
+                details: `
+                    <h3 style="color: var(--accent-primary); margin-bottom: 20px;">Startup Reality Television</h3>
+                    <p style="margin-bottom: 20px;"><strong>Format:</strong> Accelerator-backed startup reality show for national television.</p>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Program Structure:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>Startups pay participation fee</li>
+                        <li>Accelerator program progression</li>
+                        <li>Advanced startups featured on national TV</li>
+                        <li>Assured investment commitments</li>
+                    </ul>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Investment Pool:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>Investors commit ₹1.5 crore each</li>
+                        <li>Total pool: ₹3 crore</li>
+                        <li>Guaranteed on-show investment deployment</li>
+                    </ul>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Jörgen Stallion Scope:</h4>
+                    <p style="color: var(--text-secondary);">Comprehensive Telangana strategy, financing structure, and distribution network management.</p>
+                `
+            },
+            8: {
+                title: "Lithium Samples - Katch Partnership",
+                details: `
+                    <h3 style="color: var(--accent-primary); margin-bottom: 20px;">Israel-India Infrastructure Collaboration</h3>
+                    <p style="margin-bottom: 20px;"><strong>Partnership:</strong> Israel-based testing facility with India execution capabilities.</p>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Partnership Structure:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>Israel partner: No-cost testing services</li>
+                        <li>Infrastructure investment commitment</li>
+                        <li>Jörgen as India execution partner</li>
+                    </ul>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Value Proposition:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>Free lithium sample testing</li>
+                        <li>Infrastructure development opportunity</li>
+                        <li>India market execution capabilities</li>
+                        <li>Cross-border collaboration model</li>
+                    </ul>
+                `
+            },
+            9: {
+                title: "Vergel Studios (CISEF) - Mexico Facility",
+                details: `
+                    <h3 style="color: var(--accent-primary); margin-bottom: 20px;">Cross-Border SPV Structure</h3>
+                    <p style="margin-bottom: 20px;"><strong>Location:</strong> 220,000 m² (2,368,000 ft²) facility in Gómez Palacio, Durango, Mexico</p>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">SPV Structure:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li><strong>CISEF (Vergel Studios):</strong> Mexican entity, owns facility</li>
+                        <li><strong>Eaglevision Media:</strong> Delaware, US entity</li>
+                        <li><strong>Facility Valuation:</strong> $73 Million USD (independent)</li>
+                    </ul>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Financial Overview:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>Real estate asset: $73M current valuation</li>
+                        <li>Stable revenues: $550,000 USD annually (11M MXN)</li>
+                        <li>CAPEX financing sought: $12M USD (25% of project)</li>
+                        <li>Target: NAD Bank (sustainable infrastructure mandate)</li>
+                    </ul>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">Revenue Structure:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>Eaglevision: 51% of revenues from day one</li>
+                        <li>Film slate secured by producer LOIs</li>
+                        <li>Notable: Dennis Villeneuve commitments</li>
+                    </ul>
+                    
+                    <h4 style="color: var(--accent-secondary); margin-top: 30px; margin-bottom: 15px;">ESG Alignment:</h4>
+                    <p style="color: var(--text-secondary);">Project structured for sustainable infrastructure financing with comprehensive environmental reports and ESG goals. Proposed collateral and facility valuation documentation available.</p>
+                `
+            }
+        };
+
+        function showModal(projectId) {
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modal-body');
+            const project = projectDetails[projectId];
+            
+            if (project) {
+                modalBody.innerHTML = `
+                    <h2 style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 2.5rem; font-weight: 100; margin-bottom: 40px; color: var(--nordic-pine); letter-spacing: 0.5px;">${project.title}</h2>
+                    <div style="font-weight: 200; color: var(--text-secondary); line-height: 2;">${project.details}</div>
+                `;
+                modal.classList.add('active');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
